@@ -1,0 +1,964 @@
+:: StoryTitle
+yji
+
+
+:: StoryData
+{
+  "ifid": "04E56D87-8135-447B-B9EB-C10A0C309387",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "課程開始",
+  "zoom": 1
+}
+
+
+:: AskFree {"position":"1575,1825","size":"100,100"}
+(set: $yifan to $yifan + 1)
+龙介问：“真的连一块钱都不用付，就能得到史努比吗？” 
+
+以凡认真地解释：“表面上是免费，但有些人为了快点换到，只好花钱买一些不需要的东西。” 
+
+龙介感慨：“这真是聪明的营销方式。” 
+
+[[美心在旁边期待地看着贴纸。->MidChoice]]
+
+
+:: AskSticker2 {"position":"2125,1825","size":"100,100"}
+(set: $longjie to $longjie + 1)
+美心直接开口请求。龙介很惊讶：“这张纸很重要吗？”
+美心解释：“换到娃娃是我的梦想，它是台湾便利商店的特色。”
+龙介很大方地把贴纸给了美心，美心非常开心。
+
+[[拿到贴纸后，以凡说到了商人的策略。->MidChoice2]]
+
+
+
+:: AskSticker3 {"position":"2900,1825","size":"100,100"}
+(set: $meixin to $meixin + 1)
+以凡对龙介说：“龙介，美心只**差**一张贴纸就能换娃娃了。如果你不需要，可以给她吗？”
+龙介很大方地把贴纸给了美心。美心对以凡投以感激的目光。
+[[美心开心地收好了贴纸。->MidChoice3]]
+
+
+:: CheckEnding {"position":"1450,2550","size":"100,100"}
+(display:"UI-Nav")
+(if: $culture >= 2 and $culture >= $yifan and $culture >= $meixin)[(goto: "EndingCulture")]
+(else-if: $yifan > $meixin and $yifan >= 2)[(goto: "EndingYifan")]
+(else-if: $meixin > $yifan and $meixin >= 2)[(goto: "EndingMeixin")]
+(else:)[(goto: "EndingFriends")]
+
+
+:: CheckEnding2 {"position":"2250,2550","size":"100,100"}
+(display:"UI-Nav")
+(if: $culture >= 2 and $culture >= $yifan and $culture >= $longjie)[(goto: "EndingCulture2")]
+(else-if: $yifan > $longjie and $yifan >= 2)[(goto: "EndingYifan2")]
+(else-if: $longjie > $yifan and $longjie >= 2)[(goto: "EndingLongjie2")]
+(else:)[(goto: "EndingFriends2")]
+
+
+:: CheckEnding3 {"position":"3050,2550","size":"100,100"}
+(display:"UI-Nav")
+(if: $culture >= 2 and $culture >= $longjie and $culture >= $meixin)[(goto: "EndingCulture3")]
+(else-if: $longjie > $meixin and $longjie >= 2)[(goto: "EndingLongjie3")]
+(else-if: $meixin > $longjie and $meixin >= 2)[(goto: "EndingMeixin3")]
+(else:)[(goto: "EndingFriends3")]
+
+
+:: EndingCulture {"position":"1100,2200","size":"100,100"}
+(display: "TaskResult")
+龙介通过一张小小的贴纸，深刻了解了台湾便利商店的文化。
+他明白了商人如何利用心里因素来经营生意 。
+这是一场非常有意义的文化学习之旅。
+(display: "ScoreSummary")
+
+
+:: EndingCulture2 {"position":"1900,2100","size":"100,100"}
+(display: "TaskResult2")
+【文化结局】
+美心不仅换到了娃娃，还彻底了解了**商人**如何操作**顾客心理**。这对她的生活观察很有帮助。
+(display: "ScoreSummary2")
+
+
+
+:: EndingCulture3 {"position":"2700,2100","size":"100,100"}
+(display: "TaskResult3")
+【文化解说结局】
+以凡成功地让龙介了解了台湾便利商店的贴纸文化。他觉得自己做了一次很好的文化交流。
+(display: "ScoreSummary3")
+
+
+:: EndingFriends {"position":"1100,2400","size":"100,100"}
+(display: "TaskResult")
+大家聚在一起，看着满桌的贴纸和娃娃。
+龙介觉得，无论文化还是礼物，最重要的还是这份友谊。
+(display: "ScoreSummary")
+
+
+:: EndingFriends2 {"position":"1900,2200","size":"100,100"}
+(display: "TaskResult2")
+【友谊结局】
+娃娃换到了，友谊也**增加**了。这是一个充满笑容的下午。
+(display: "ScoreSummary2")
+
+
+
+:: EndingFriends3 {"position":"2700,2300","size":"100,100"}
+(display: "TaskResult3")
+【友谊万岁结局】
+大家都很开心。对以凡来说，最重要的不是贴纸或娃娃，而是三个人在一起的时间。
+(display: "ScoreSummary3")
+
+
+:: EndingLongjie2 {"position":"1900,2300","size":"100,100"}
+(display: "TaskResult2")
+【龙介结局】
+龙介觉得美心是个很有趣的导师，他在美心的引导下，**得到**了许多快乐的回忆。
+(display: "ScoreSummary2")
+
+
+
+:: EndingLongjie3 {"position":"2700,2400","size":"100,100"}
+(display: "TaskResult3")
+【照顾好友结局】
+以凡让龙介感受到了台湾人的热情。龙介决定把这份友谊当成最珍贵的**纪念**。
+(display: "ScoreSummary3")
+
+
+:: EndingMeixin {"position":"1100,2300","size":"100,100"}
+(display: "TaskResult")
+美心觉得龙介是一个观察入微且慷慨的人。
+她送给龙介一套可爱的牙刷和尺作为回礼。
+(display: "ScoreSummary")
+
+
+:: EndingMeixin3 {"position":"2700,2200","size":"100,100"}
+(display: "TaskResult3")
+【支持伙伴结局】
+美心换到了娃娃，非常感谢以凡的帮忙。以凡看到朋友开心的样子，心里也很满足。
+(display: "ScoreSummary3")
+
+
+:: EndingYifan {"position":"1100,2100","size":"100,100"}
+(display: "TaskResult")
+龙介和以凡成为了无话不谈的好朋友。
+他们约好以后要一起研究更多台湾有趣的生活现象。
+(display: "ScoreSummary")
+
+
+:: EndingYifan2 {"position":"1900,2400","size":"100,100"}
+(display: "TaskResult2")
+【以凡结局】
+以凡被美心的热情感染，两人约好以后一起收集更多台湾有趣的**纪念**品。
+(display: "ScoreSummary2")
+
+
+
+:: ExplainCulture {"position":"1325,1825","size":"100,100"}
+(set: $culture to $culture + 1)
+以凡拿出一张海报解释：“买满八十元就有一张，这是为了吸引顾客的活动 。商人利用大家喜欢可爱东西的心里，连尺、牙刷上面都会印上卡通人物。”
+
+龙介点点头：“原来这样类似的活动对生意影响很大啊。” 
+
+[[美心在旁边期待地看着贴纸。->MidChoice]]
+
+
+:: ExplainCulture2 {"position":"2250,1825","size":"100,100"}
+(set: $culture to $culture + 1)
+美心耐心地跟龙介解释，这是**商人为了吸引顾客**想出的办法，**满**八十元就有一张。
+连**尺**、**牙刷**都能变礼物。
+龙介觉得美心很聪明，对这种文化很感兴趣。
+
+[[这时，以凡提议去店里看看。->MidChoice2]]
+
+
+
+:: ExplainCulture3 {"position":"3050,1825","size":"100,100"}
+(set: $culture to $culture + 1)
+以凡指着门口的**海报**说：“这是**为了****吸引****顾客**的活动。**商人**利用大家喜欢可爱东西的**心里**，连**尺**、**牙刷**都会印上图案。”
+龙介听得很认真，觉得这种文化很有趣。
+[[大家继续聊天。->MidChoice3]]
+
+
+:: FoodBubbleTea2 {"position":"2375,1825","size":"100,100"}
+(set: $yifan to $yifan + 1)
+美心决定先忍住，大家去买奶茶。
+以凡主动帮大家付钱，让美心得到了一张贴纸。
+龙介看着这**类**活动，觉得很新奇。
+
+[[买完饮料，大家回到了正题。->MidChoice2]]
+
+
+
+:: FoodBubbleTea3 {"position":"3200,1825","size":"100,100"}
+(set: $longjie to $longjie + 1)
+以凡照顾龙介的胃口：“龙介，你饿吗？要不要买点东西吃？”
+龙介觉得以凡很体贴。美心虽然一心想着**娃娃**，但也同意先看看。
+[[大家坐下来聊天。->MidChoice3]]
+
+
+:: GameChoice {"position":"1450,2250","size":"100,100"}
+龙介因为参加了店里的抽奖，意外也得到了一个大娃娃。 
+他决定：
+
+* [[把娃娃送给以凡。->GameGiftYifan]]
+* [[把娃娃送给美心。->GameGiftMeixin]]
+* [[说这是大家的娃娃，一起合照。->GameGiftBoth]]
+* [[说这是来台湾最好的纪念，自己好好保存。->GameGiftSelf]]
+
+
+:: GameChoice2 {"position":"2250,2250","size":"100,100"}
+美心换到了她心爱的史努比娃娃。没想到，龙介因为买了礼物送朋友，店员也送了他一个**娃娃**。
+龙介看着美心，问美心这个礼物该怎么处理好。
+美心提议：
+
+* [[“这个送给以凡吧，他今天很辛苦。”->GameGiftYifan2]]
+* [[“这个送给我吧，我想要一对！”->GameGiftMeixin2]]
+* [[“这是我们友谊的纪念，一起拍照吧。”->GameGiftBoth2]]
+* [[“你自己留着，这在台湾是非常好的纪念。”->GameGiftSelf2]]
+
+
+
+:: GameChoice3 {"position":"3050,2250","size":"100,100"}
+最后，龙介因为买了很多东西，**店员**也送了他一个史努比**娃娃**。
+龙介问以凡：“以凡，这个多出来的娃娃该送给谁呢？”
+
+以凡提议：
+* [[“这是你应得的，当作在台湾生活的纪念吧。”->GameGiftSelf3]]
+* [[“给美心吧，她很喜爱收集一整套。”->GameGiftMeixin3]]
+* [[“我们可以三个人一起合照，留下这个纪念。”->GameGiftBoth3]]
+* [[“这种娃娃很热门，也许我们可以留着送给别人。”->GameGiftCulture3]]
+
+
+:: GameGiftBoth {"position":"1500,2375","size":"100,100"}
+(set: $yifan to $yifan + 1)(set: $meixin to $meixin + 1)
+“这是我们共同的纪念。”龙介提议大家合影。
+[[看看结果->CheckEnding]]
+
+
+:: GameGiftBoth2 {"position":"2300,2375","size":"100,100"}
+(set: $yifan to $yifan + 1)(set: $longjie to $longjie + 1)
+大家一起合影，庆祝美心达成心愿。
+[[看看今晚的结果->CheckEnding2]]
+
+
+
+:: GameGiftBoth3 {"position":"3100,2375","size":"100,100"}
+(set: $longjie to $longjie + 1)(set: $meixin to $meixin + 1)
+三人一起大合照，笑得非常灿烂。
+[[看看结果->CheckEnding3]]
+
+
+:: GameGiftCulture3 {"position":"2850,2375","size":"100,100"}
+(set: $culture to $culture + 1)
+以凡建议龙介研究一下为什么大家都想要它，龙介对此感到非常好奇。
+[[看看结果->CheckEnding3]]
+
+
+:: GameGiftMeixin {"position":"1375,2375","size":"100,100"}
+(set: $meixin to $meixin + 1)
+龙介把娃娃给美心：“妳这么喜欢卡通人物，这个也给妳。” 
+美心开心地跳了起来。
+[[看看结果->CheckEnding]]
+
+
+:: GameGiftMeixin2 {"position":"2175,2375","size":"100,100"}
+(set: $meixin_gain to 1)
+美心拿到了两个娃娃，开心地跳了起来。
+[[看看今晚的结果->CheckEnding2]]
+
+
+
+:: GameGiftMeixin3 {"position":"2975,2375","size":"100,100"}
+(set: $meixin to $meixin + 1)
+美心拿到了娃娃，开心地尖叫。以凡觉得自己今天圆满达成了任务。
+[[看看结果->CheckEnding3]]
+
+
+:: GameGiftSelf {"position":"1625,2375","size":"100,100"}
+(set: $culture to $culture + 1)
+“这会是我在台湾生活的纪念品。”龙介认真地收进包包 。
+[[看看结果->CheckEnding]]
+
+
+:: GameGiftSelf2 {"position":"2425,2375","size":"100,100"}
+(set: $culture to $culture + 1)
+龙介收下了，这成了他在台湾第一个深刻的文化记忆。
+[[看看今晚的结果->CheckEnding2]]
+
+
+
+:: GameGiftSelf3 {"position":"3225,2375","size":"100,100"}
+(set: $culture to $culture + 1)
+龙介收下了，以凡觉得这样很有意义。
+[[看看结果->CheckEnding3]]
+
+
+:: GameGiftYifan {"position":"1250,2375","size":"100,100"}
+(set: $yifan to $yifan + 1)
+龙介把娃娃给以凡：“谢谢你今天教我这么多文化。”
+以凡很惊讶，两人开心地握手。
+[[看看结果->CheckEnding]]
+
+
+:: GameGiftYifan2 {"position":"2050,2375","size":"100,100"}
+(set: $yifan to $yifan + 1)
+美心把机会让给以凡，以凡觉得美心变成熟了。
+[[看看今晚的结果->CheckEnding2]]
+
+
+
+:: GiveSticker {"position":"1450,1825","size":"100,100"}
+(set: $meixin to $meixin + 1)
+龙介直接把贴纸撕下来给美心：“给妳吧！妳喜欢它就拿去。” 
+
+美心非常开心：“太谢谢你了！这对我来说是最好的礼物。” [cite: 13, 15]
+
+以凡在一旁说：“龙介你真大方，这种活动已经变成台湾的特色了。” 
+
+[[他们继续讨论这个文化。->MidChoice]]
+
+
+:: Meet {"position":"1450,1700","size":"100,100"}
+龙介见到了美心和以凡。 
+
+美心一看到龙介的豆浆，就惊喜地问：“龙介，这张贴纸可以给我吗？我只差一张，就能换一个史努比娃娃了！” 
+
+以凡笑着问龙介：“你知道这贴纸是怎么得到的吗？”
+
+龙介决定怎么回答：
+* [[“我想试试看了解这个文化，你能解释吗？”->ExplainCulture]]
+* [[“可以啊，我可以先给你贴纸。”->GiveSticker]]
+* [[“我比较好奇，这个娃娃真的不用钱吗？”->AskFree]]
+
+
+:: Meet2 {"position":"2250,1700","size":"100,100"}
+美心见到两人，龙介手里正拿着一盒喝完的**豆浆**。**盒子**上面赫然**贴**着一张美心梦寐以求的**贴纸**！
+
+以凡开玩笑说：“美心，你的眼神像要把龙介的豆浆盒看穿了。”
+
+美心该怎么做？
+* [[“龙介，你那张贴纸可以给我吗？我差一张就能换娃娃了！”->AskSticker2]]
+* [[“龙介，你知道为什么店员要给你这张贴纸吗？”->ExplainCulture2]]
+* [[“我们先去买奶茶吧，我好渴。”->FoodBubbleTea2]]
+
+
+
+:: Meet3 {"position":"3050,1700","size":"100,100"}
+三人碰面了。龙介手里也拿着一盒**豆浆**，上面**贴**着一张**贴纸**。
+美心立刻兴奋地盯着那个**盒子**看，眼神充满渴望。
+
+以凡开口说话，他决定怎么做？
+* [[主动向龙介解释贴纸的用途。->ExplainCulture3]]
+* [[问龙介想不想试试这里的点心。->FoodBubbleTea3]]
+* [[直接帮美心跟龙介要这张贴纸。->AskSticker3]]
+
+
+:: MidAskCulture {"position":"1325,2100","size":"100,100"}
+(set: $culture to $culture + 1)
+龙介发现所有的便利商店几乎都有这样的活动 。
+他学到了，这些小东西能增加很多顾客。 
+
+[[最后，龙介得到一个娃娃。->GameChoice]]
+
+
+:: MidAskCulture2 {"position":"2125,2100","size":"100,100"}
+(set: $culture to $culture + 1)
+美心和以凡讨论起这对生意的**影响**，发现**增加**了不少新顾客。
+美心学到了不少营销知识。
+
+[[换完娃娃后，龙介又得到了一个礼物。->GameChoice2]]
+
+
+
+:: MidAskCulture3 {"position":"2925,2100","size":"100,100"}
+(set: $culture to $culture + 1)
+以凡观察到，只要有“送礼物”的活动，就会**增加**不少顾客。
+他把这些观察分享给龙介，两人讨论得很热烈。
+[[最后，大家准备告别。->GameChoice3]]
+
+
+:: MidChoice {"position":"1450,1975","size":"100,100"}
+此时，以凡提议去文具店看看这些卡通人物的商品，而美心正想去便利商店换娃娃。
+
+龙介面临第二次选择：
+* [[帮以凡去调查所有便利商店的活动。->MidAskCulture]]
+* [[陪美心去换娃娃，顺便帮她拿东西。->MidHelpMeixin]]
+* [[留在原地，继续跟以凡讨论商人的策略。->MidHelpYifan]]
+
+
+:: MidChoice2 {"position":"2250,1975","size":"100,100"}
+美心手里已经拿到了贴纸，现在她要去换娃娃。
+但她发现龙介好像也对收集**卡通人物**产生了兴趣。
+现在，美心要怎么做？
+
+* [[留在原地，继续问以凡关于商人的心理。->MidAskCulture2]]
+* [[帮龙介介绍所有好玩的收集活动。->MidHelpLongjie2]]
+* [[拉着以凡去柜台，赶紧把娃娃换到手。->MidHelpYifan2]]
+
+
+
+:: MidChoice3 {"position":"3050,1950","size":"100,100"}
+走在路上，他们看到许多便利商店都有**类**似的活动。
+以凡发现这种活动对生意的**影响**很大。
+
+以凡现在想做什么？
+* [[继续深入研究便利商店的营销心理。->MidAskCulture3]]
+* [[多跟龙介聊聊他在台湾的生活状况。->MidHelpLongjie3]]
+* [[帮美心计算还要买多少东西才能换娃娃。->MidHelpMeixin3]]
+
+
+:: MidHelpLongjie2 {"position":"2250,2100","size":"100,100"}
+(set: $longjie to $longjie + 1)
+美心告诉龙介，这可以当成他在台湾生活的**纪念**。
+龙介很感激美心的分享，两人聊得很有兴致。
+
+[[换完娃娃后，龙介又得到了一个礼物。->GameChoice2]]
+
+
+
+:: MidHelpLongjie3 {"position":"3050,2100","size":"100,100"}
+(set: $longjie to $longjie + 1)
+以凡耐心地听龙介说话，龙介觉得在台湾交到了很好的朋友。
+这对他来说是非常棒的**纪念**。
+[[最后，大家准备告别。->GameChoice3]]
+
+
+:: MidHelpMeixin {"position":"1450,2100","size":"100,100"}
+(set: $meixin to $meixin + 1)
+龙介陪美心去换到了娃娃。美心很感激龙介。 [cite: 13, 15]
+龙介觉得两人的关系更近了。
+
+[[最后，龙介也得到一个娃娃。->GameChoice]]
+
+
+:: MidHelpMeixin3 {"position":"3175,2100","size":"100,100"}
+(set: $meixin to $meixin + 1)
+以凡帮美心凑齐了所有的贴纸。美心终于换到了她最**喜爱**的史努比。
+[[最后，大家准备告别。->GameChoice3]]
+
+
+:: MidHelpYifan {"position":"1575,2100","size":"100,100"}
+以凡告诉龙介，这会是他来台湾生活很好的纪念品 。
+两人聊了很多关于台日营销的不同。
+
+[[最后，龙介也得到一个娃娃。->GameChoice]]
+
+
+:: MidHelpYifan2 {"position":"2375,2100","size":"100,100"}
+(set: $yifan to $yifan + 1)
+美心觉得以凡今天帮了大忙，决定换完娃娃后请他喝饮料。
+
+[[换完娃娃后，龙介又得到了一个礼物。->GameChoice2]]
+
+
+
+:: ScoreSummary {"position":"1200,1450","size":"100,100"}
+**今天的得分总结：** 
+
+**文化分：** (print: $culture) 
+(if: $culture >= 2)[你很认真想了解台湾便利商店的活动。你发现了**商人**如何**吸引****顾客**，也理解了这种文化对生意的**影响**。]\
+(else-if: $culture is 1)[你对**贴纸**和**娃娃**的活动有了一点认识，知道这在台湾很流行。]\
+(else:)[你没有特别注意文化，主要只是和朋友们见个面。]
+
+**以凡好感：** (print: $yifan)  
+(if: $yifan >= 2)[以凡觉得你是个很好的听众，他很开心能跟你分享台湾**所有****这样****那样的**生活细节。]\
+(else-if: $yifan is 1)[以凡觉得你人不错，是一个值得交流的朋友。]\
+(else:)[他觉得你今天比较安静，你们的互动没有明显**增加**。]
+
+**美心好感：** (print: $meixin)  
+(if: $meixin >= 2)[美心非常感激你帮她凑齐了**贴纸**，她觉得你很体贴，**喜爱**和你一起聊天。]\
+(else-if: $meixin is 1)[美心觉得你人很好，愿意把**贴纸**分给她。]\
+(else:)[她今天忙着收集**娃娃**，对你没有太多特别的感觉。]
+
+---
+
+如果你想看看别的可能，  
+可以[[重新开始这段文化发现之旅->start]]
+
+
+:: ScoreSummary2 {"position":"1950,1425","size":"100,100"}
+**得分总结：**
+文化分：(print: $culture)
+以凡好感：(print: $yifan)
+龙介好感：(print: $longjie)
+
+[[重新开始->start2]]
+
+
+
+:: ScoreSummary3 {"position":"2750,1425","size":"100,100"}
+**得分总结：**
+
+**文化交流分**：(print: $culture)
+**龙介好感度**：(print: $longjie)
+**美心好感度**：(print: $meixin)
+
+[[重新开始->start3]] 
+
+
+:: StartGoalCulture {"position":"1325,1550","size":"100,100"}
+(set: $goal to "culture")(set: $culture to 1)
+龙介想：“既然来台湾，就要好好学一学台湾的生活文化。” 
+他决定等等要多问关于这张贴纸的问题。 
+
+[[去找美心和以凡->Meet]]
+
+
+:: StartGoalCulture2 {"position":"2125,1550","size":"100,100"}
+(set: $goal to "culture")(set: $culture to 1)
+美心想：“虽然我很想要娃娃，但也想知道为什么大家这么容易被吸引。”
+她决定观察一下周围的海报。
+
+[[去找以凡和龙介->Meet2]]
+
+
+
+:: StartGoalCulture3 {"position":"2900,1550","size":"100,100"}
+(set: $goal to "culture")(set: $culture to 1)
+以凡想：“身为在地人，我想让龙介多了解台湾**这样****那样的**营销文化。”
+[[去见龙介和美心->Meet3]]
+
+
+:: StartGoalLongjie2 {"position":"2375,1550","size":"100,100"}
+(set: $goal to "longjie")(set: $longjie to 1)
+龙介是刚来台湾的日本人。美心想：“龙介可能不知道**店员**给他的贴纸要做什么，我可以问问他。”
+
+[[去找以凡和龙介->Meet2]]
+
+
+
+:: StartGoalLongjie3 {"position":"3200,1550","size":"100,100"}
+(set: $goal to "longjie")(set: $longjie to 1)
+以凡想：“龙介刚来台湾，我应该多照顾他，这会是他很好的**纪念**。”
+[[去见龙介和美心->Meet3]]
+
+
+:: StartGoalMeixin {"position":"1575,1550","size":"100,100"}
+(set: $goal to "meixin")(set: $meixin to 1)
+美心是个很活泼的女孩。龙介想：“今天多跟她聊天，应该会很有趣。” 
+
+[[去找美心和以凡->Meet]]
+
+
+:: StartGoalMeixin3 {"position":"3050,1550","size":"100,100"}
+(set: $goal to "meixin")(set: $meixin to 1)
+以凡想：“美心最近为了**卡通人物**很疯狂，我今天多帮帮她收集贴纸吧。”
+[[去见龙介和美心->Meet3]]
+
+
+:: StartGoalYifan {"position":"1450,1550","size":"100,100"}
+(set: $goal to "yifan")(set: $yifan to 1)
+龙介想起以凡常常帮他看中文功课，他希望今天可以多跟以凡聊聊台湾的生活。
+
+[[去找美心和以凡->Meet]]
+
+
+:: StartGoalYifan2 {"position":"2250,1550","size":"100,100"}
+(set: $goal to "yifan")(set: $yifan to 1)
+美心觉得以凡很可靠，想问问他平常喝豆浆会不会留着贴纸。
+
+[[去找以凡和龙介->Meet2]]
+
+
+
+:: TaskResult {"position":"1200,1550","size":"100,100"}
+(text-colour:orange)[**任务结果：**]
+
+(if: $goal is "culture")[
+你一开始的目标是：**(text-colour:magenta)[多了解台湾文化]**。 
+(if: $culture > $yifan and $culture > $meixin)[最后文化分是三个里面最高，**(text-colour:magenta)[任务成功]**。]\
+(else:)[最后文化分不是最高，**(text-colour:red)[任务失败]**。]
+]
+
+(if: $goal is "yifan")[
+你一开始的目标是：**(text-colour:magenta)[多跟以凡说话]**。 
+(if: $yifan > $culture and $yifan > $meixin)[最后以凡好感最高，**(text-colour:magenta)[任务成功]**。]\
+(else:)[最后以凡好感不是最高，**(text-colour:red)[任务失败]**。]
+]
+
+(if: $goal is "meixin")[
+你一开始的目标是：**(text-colour:magenta)[多认识美心]**。 
+(if: $meixin > $culture and $meixin > $yifan)[最后美心好感最高，**(text-colour:magenta)[任务成功]**。]\
+(else:)[最后美心好感不是最高，**(text-colour:red)[任务失败]**。]
+]
+
+
+:: TaskResult2 {"position":"1950,1525","size":"100,100"}
+(text-colour:orange)[**任务结果判定：**]
+
+(if: $goal is "culture")[
+  你一开始设定的目标是：**(text-colour:magenta)[深入了解商人的吸引顾客文化]**。
+  (if: $culture >= 2 and $culture >= $yifan and $culture >= $longjie)[
+    最后你的文化分最高，你不仅换到了娃娃，还看穿了商人的心理。
+    (text-colour:green)[**【任务达成：文化达人】**]
+  ](else:)[
+    虽然你换到了娃娃，但你好像分心去交朋友了，没有深入研究文化。
+    (text-colour:red)[**【任务失败：文化探索不足】**]
+  ]
+]
+
+(if: $goal is "yifan")[
+  你一开始设定的目标是：**(text-colour:magenta)[多跟以凡互动，请他帮忙]**。
+  (if: $yifan >= 2 and $yifan >= $culture and $yifan >= $longjie)[
+    你和以凡一起收集贴纸的过程非常愉快，两人的关系**增加**了不少。
+    (text-colour:green)[**【任务达成：知心好友】**]
+  ](else:)[
+    你最后好像花更多时间在研究贴纸或陪龙介说话，忽略了以凡。
+    (text-colour:red)[**【任务失败：互动不足】**]
+  ]
+]
+
+(if: $goal is "longjie")[
+  你一开始设定的目标是：**(text-colour:magenta)[多认识新朋友龙介]**。
+  (if: $longjie >= 2 and $longjie >= $culture and $longjie >= $yifan)[
+    龙介觉得你非常热情，他把在台湾得到的第一个礼物送给了你。
+    (text-colour:green)[**【任务达成：跨国友谊】**]
+  ](else:)[
+    你最后好像只顾着换自己的史努比娃娃，没有好好照顾新朋友。
+    (text-colour:red)[**【任务失败：友谊建立失败】**]
+  ]
+]
+
+
+:: TaskResult3 {"position":"2750,1525","size":"100,100"}
+(text-colour:orange)[**任务结果判定：**]
+
+(if: $goal is "culture")[
+  你一开始设定的目标是：**(text-colour:magenta)[分享文化]**。
+  (if: $culture >= 2 and $culture >= $longjie and $culture >= $meixin)[
+    你完美介绍了**商人****吸引****顾客**的心理。龙介学到了很多，你达成了分享文化的任务！
+    (text-colour:green)[**【任务达成：文化领航员】**]
+  ](else:)[
+    你虽然换到了娃娃，但却没有好好解释这**类**活动背后的意义。
+    (text-colour:red)[**【任务失败：文化解说不足】**]
+  ]
+]
+
+(if: $goal is "longjie")[
+  你一开始设定的目标是：**(text-colour:magenta)[照顾龙介]**。
+  (if: $longjie >= 2 and $longjie >= $culture and $longjie >= $meixin)[
+    龙介深深感受到了台湾人的热情。你成功让他**得到**了跨国友谊，也**增加**了他的归属感。
+    (text-colour:green)[****【任务达成：最佳东道主】**]
+  ](else:)[
+    你太专注于贴纸或者是跟美心说话，龙介觉得有一点被冷落了。
+    (text-colour:red)[**【任务失败：照顾不足】**]
+  ]
+]
+
+(if: $goal is "meixin")[
+  你一开始的目标是：**(text-colour:magenta)[支持美心]**。
+  (if: $meixin >= 2 and $meixin >= $culture and $meixin >= $longjie)[
+    美心不仅换到了她最**喜爱**的**娃娃**，还觉得你是个最暖心的好朋友。
+    (text-colour:green)[**【任务达成：暖心伙伴】**]
+  ](else:)[
+    美心虽然最后换到了娃娃，但过程中她觉得你好像比较在意龙介或文化研究。
+    (text-colour:red)[**【任务失败：支持力度不够】**]
+  ]
+]
+
+
+:: UI-Nav {"position":"2100,400","size":"100,100"}
+<div class="navbar">(link: "課程目標")[(goto:"課程目標")] • (link: "生詞介紹")[(goto:"生詞介紹")] • (link:"生詞練習")[(goto:"生詞練習")] • (link: "課文")[(goto:"課文")]</div>
+
+
+:: start {"position":"1450,1425","size":"100,100"}
+(display:"UI-Nav")
+(set:$hp to 10)
+龙介是个性格害羞的日本人 。今天，他在便利商店买了一盒豆浆当早餐，发现店员在盒子上贴了一张可爱的贴纸。他不明白为什么要给这张纸，心里想：这是台湾的特殊传统吗？ 
+
+他带着豆浆去找美心和以凡。龙介心里想：今天，我最想做点什么呢？
+
+* [[多了解台湾文化。->StartGoalCulture]]
+* [[多跟以凡说话，看看他喜欢什么。->StartGoalYifan]]
+* [[多认识美心，觉得她很有趣。->StartGoalMeixin]]
+
+
+:: start2 {"position":"2250,1425","size":"100,100"}
+(display:"UI-Nav")
+(set: $culture to 0)(set: $yifan to 0)(set: $longjie to 0)(set: $goal to "")
+美心是一个活泼的台湾女孩，最近她疯狂地喜爱便利商店推出的史努比娃娃。她看着收集册，心里想着：只差最后一张贴纸，就能换到那个可爱的卡通人物了！
+
+这时，她看到以凡和龙介正朝她走来。美心心里想：今天我的目标是？
+
+* [[多了解商人是怎么吸引顾客的文化。->StartGoalCulture2]]
+* [[多跟以凡说话，请他帮忙收集。->StartGoalYifan2]]
+* [[多认识龙介，看看他有没有贴纸。->StartGoalLongjie2]]
+
+
+
+:: start3 {"position":"3050,1425","size":"100,100"}
+(display:"UI-Nav")
+(set: $culture to 0)(set: $longjie to 0)(set: $meixin to 0)(set: $goal to "")
+以凡是个热心的台湾学生。今天，他、美心和新朋友龙介约在便利商店门口碰面。
+以凡手里拿着刚买的**豆浆**，看着**盒子**上的**贴纸**，**心里**正在思考今天的计划。
+
+以凡想：今天我的首要目标是？
+
+* [[分享台湾文化，介绍商人的吸引方式。->StartGoalCulture3]]
+* [[照顾新朋友龙介，让他融入台湾生活。->StartGoalLongjie3]]
+* [[支持美心达成换娃娃的心愿。->StartGoalMeixin3]]
+
+
+:: 口說 {"position":"2350,900","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://jacky2003101602-lgtm.github.io/shoshanzhi/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: 填字遊戲 {"position":"2250,1075","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://jacky2003101602-lgtm.github.io/tiannnnnnn/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: 字謎遊戲 {"position":"2400,1075","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://jacky2003101602-lgtm.github.io/zhimi/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: 生詞介紹 {"position":"2250,450","size":"100,100"}
+(display:"UI-Nav")
+''生詞瀏覽''
+<div class="grid2">
+(for: each _it, ...$vocab_all)[
+  <div class="card">{(if: _it contains 'img')[
+      <img class="vocab-img" src="(print: _it's 'img')" alt="(print: _it's 'hanzi')">
+    ]}<h3>
+      <span class='hanzi-xl'>(print: _it's 'hanzi')</span>
+      (print: "<span class='hint hint-xl' data-hint='" + (_it's 'pinyin') + "'>ⓘ</span>")
+    </h3>
+    詞性：''(print: _it's 'tag')''<br>
+    意思：''(print: _it's 'def')''<br>
+    
+      ]
+
+[[接下來讓我一起進行一些遊戲吧！->生詞練習]]
+
+
+:: 生詞卡牌 {"position":"2150,900","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://jacky2003101602-lgtm.github.io/shanka/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+
+:: 生詞練習 {"position":"2250,600","size":"100,100"}
+(display:"UI-Nav")
+這邊有六個小遊戲，讓我們一個一個完成吧
+[[生詞卡牌]]
+[[生詞記憶]]
+[[口說]]
+[[聽音]]
+[[填字遊戲]]
+[[字謎遊戲]]
+
+生詞都學會了嗎？接下來就讓我們讀一讀課文吧！
+
+[[課文]]
+
+
+
+:: 生詞記憶 {"position":"2250,900","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://jacky2003101602-lgtm.github.io/jii/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: 聽音 {"position":"2100,1075","size":"100,100"}
+(display:"UI-Nav")
+
+<iframe 
+  src="https://jacky2003101602-lgtm.github.io/tinin/" 
+  width="100%" 
+  height="800" 
+  style="border:1px solid #ccc;">
+</iframe>
+
+
+:: 課文 {"position":"2250,1250","size":"100,100"}
+(display:"UI-Nav")
+[[課文一->start]]
+[[課文二->start2]]
+[[課文三->start3]]
+
+
+
+:: 課程目標 {"position":"2250,325","size":"100,100"}
+(display:"UI-Nav")
+{
+(set: $lessonID to "逛夜市")
+
+(set: $vocab_all to (array:
+(datamap:"hanzi","貼紙","pinyin","tiēzhǐ","def","sticker","tag","N"),
+(datamap:"hanzi","貼","pinyin","tiē","def","to stick; to paste","tag","V"),
+(datamap:"hanzi","豆漿","pinyin","dòujiāng","def","soy milk","tag","N"),
+(datamap:"hanzi","盒子","pinyin","hézi","def","box","tag","N"),
+(datamap:"hanzi","店員","pinyin","diànyuán","def","store clerk","tag","N"),
+(datamap:"hanzi","差","pinyin","chà","def","bad; poor","tag","Adj"),
+(datamap:"hanzi","娃娃","pinyin","wáwa","def","doll","tag","N"),
+(datamap:"hanzi","它","pinyin","tā","def","it","tag","Pron"),
+(datamap:"hanzi","滿","pinyin","mǎn","def","full","tag","Adj"),
+(datamap:"hanzi","連","pinyin","lián","def","even (used for emphasis)","tag","Adv"),
+(datamap:"hanzi","得到","pinyin","dédào","def","to get; to obtain","tag","V"),
+(datamap:"hanzi","那樣","pinyin","nàyàng","def","that kind; like that","tag","Adv"),
+(datamap:"hanzi","海報","pinyin","hǎibào","def","poster","tag","N"),
+(datamap:"hanzi","吸引","pinyin","xīyǐn","def","to attract","tag","V"),
+(datamap:"hanzi","商人","pinyin","shāngrén","def","businessperson; merchant","tag","N"),
+(datamap:"hanzi","心理","pinyin","xīnlǐ","def","psychology; mindset","tag","N"),
+(datamap:"hanzi","尺","pinyin","chǐ","def","ruler (measuring tool)","tag","N"),
+(datamap:"hanzi","牙刷","pinyin","yáshuā","def","toothbrush","tag","N"),
+(datamap:"hanzi","卡通人物","pinyin","kǎtōng rénwù","def","cartoon character","tag","N"),
+(datamap:"hanzi","喜愛","pinyin","xǐ'ài","def","to like; to be fond of","tag","V"),
+(datamap:"hanzi","只好","pinyin","zhǐhǎo","def","have to; can only","tag","Adv"),
+(datamap:"hanzi","花","pinyin","huā","def","to spend (money/time)","tag","V"),
+(datamap:"hanzi","開始","pinyin","kāishǐ","def","to begin","tag","V"),
+(datamap:"hanzi","為了","pinyin","wèile","def","for; in order to","tag","Prep"),
+(datamap:"hanzi","顧客","pinyin","gùkè","def","customer","tag","N"),
+(datamap:"hanzi","變成","pinyin","biànchéng","def","to become","tag","V"),
+(datamap:"hanzi","所有","pinyin","suǒyǒu","def","all","tag","Adj"),
+(datamap:"hanzi","這樣","pinyin","zhèyàng","def","like this; this way","tag","Adv"),
+(datamap:"hanzi","類","pinyin","lèi","def","type; category","tag","N"),
+(datamap:"hanzi","影響","pinyin","yǐngxiǎng","def","to influence","tag","V"),
+(datamap:"hanzi","增加","pinyin","zēngjiā","def","to increase","tag","V"),
+(datamap:"hanzi","紀念","pinyin","jìniàn","def","to commemorate; souvenir","tag","V/N")
+))
+
+
+
+(set: $textParas to (array:
+"建置中"
+))
+(set: $progress to (datamap:"vocab",0,"pattern",0,"text",0,"practice",0))
+(set: $score to (datamap:"vocab",0,"pattern",0,"text",0,"practice",0))
+(set: $seenVocab to (dataset:))
+(set: $wrongBank to (dataset:))
+(set: $notes to "")
+
+}
+[(text-colour: purple ) [今天我們要學什麼?]]
+
+1.使學生能用中文向他人介紹自己國家的流行文化
+2.能夠評論文化特色優劣
+3.讓學生能夠觀察台灣流行文化及便利商店集點活動
+讓我們從[[生詞介紹]]開始吧!
+
+
+
+
+:: 課程開始 {"position":"2250,175","size":"100,100"}
+
+歡迎來到新知識，讓我們一起來學習今天的主題是 請給我貼紙我要換史努比!
+
+本教材內容節選並改編自時代華語第二冊(國立台灣師範大學華語文教學中心)，僅供教學與學習使用。
+
+[[課程目標]]
+
+
+
+
+:: StoryStylesheet [stylesheet]
+
+/* --- 生詞卡片樣式 --- */
+.card {
+  border: 1px solid #ccc;
+  padding: 0.5em 1em 1em 1em;
+  margin-bottom: 1em; /* 在 Flexbox 中，這個屬性依然有效 */
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 1.4;
+  /* (新增) 為了讓 Flexbox 寬度計算更精準 */
+  box-sizing: border-box; 
+}
+
+/* --- 控制大漢字的大小 --- */
+.hanzi-xl {
+  font-size: 1.8rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* --- 移除卡片中標題的預設上方邊距 --- */
+.card h3 {
+  margin-top: 0;
+}
+
+/* --- (已刪除 .grammar-card，為求最簡化) --- */
+
+/* --- 拼音提示 (Tooltip) 樣式 --- */
+.hint {
+  position: relative;
+  cursor: help;
+}
+
+.hint::after {
+  content: attr(data-hint);
+  position: absolute;
+  top: 1.5em;
+  left: -120%;
+  transform: translateX(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-size: 20px;
+  z-index: 10;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+/* 滑鼠滑過 ⓘ 時，顯示提示框 */
+.hint:hover::after {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* --- 【修改】使用 Flexbox 的雙欄佈局 --- */
+.grid2 {
+  display: flex;
+  flex-wrap: wrap; /* 允許項目換行 */
+  gap: 1.5em;      /* 設定間距 */
+}
+/* 為 .grid2 中的卡片設定寬度 */
+.grid2 .card {
+  /* 每個卡片佔據 50% 寬度，再減去一半的間距，達成雙欄效果 */
+  flex-basis: calc(50% - 0.75em);
+  flex-grow: 1;
+}
+
+/* --- 單欄網格佈局 --- */
+.grid1 {
+  display: block; /* 使用簡單的區塊佈局即可 */
+}
+.grid1 .card {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
